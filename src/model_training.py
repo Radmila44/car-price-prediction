@@ -1,6 +1,6 @@
 import joblib
 import pandas as pd
-from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -34,7 +34,11 @@ print("Creating model pipeline...")
 model = Pipeline(
     steps=[
         ("preprocessor", build_preprocessor()),
-        ("regressor", LinearRegression()),
+        ("regressor", RandomForestRegressor(
+        n_estimators=50,
+        random_state=42,
+        n_jobs=-1,
+    )),
     ]
 )
 
