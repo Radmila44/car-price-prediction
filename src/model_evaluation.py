@@ -7,7 +7,7 @@ from data_preprocessing import split_features_and_target
 
 
 DATA_PATH = "data/cars_features.csv"
-MODEL_PATH = "models/linear_regression_model.joblib"
+MODEL_PATH = "models/car_price_model.joblib"
 
 print("Loading dataset...")
 df = pd.read_csv(DATA_PATH)
