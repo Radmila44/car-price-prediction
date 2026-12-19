@@ -46,7 +46,7 @@ print("Training model...")
 model.fit(X_train, y_train)
 
 print("Saving model...")
-joblib.dump(model, MODEL_PATH)
+joblib.dump(model, MODEL_PATH, compress=3)
  
 print(f"Model saved to: {MODEL_PATH}")
 

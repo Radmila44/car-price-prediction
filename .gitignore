@@ -1,5 +1,2 @@
 __pycache__/
 *.py[cod]
-
-models/*.pkl
-models/*.joblib

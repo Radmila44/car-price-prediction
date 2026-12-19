@@ -45,7 +45,7 @@ Koristi se skup podataka sa oglasima polovnih automobila (`data/cars.csv`), koji
 ├── models/
 │ └── car_price_model.joblib
 ├── notebooks/
-│ └── 01_eda_cars.ipynb # Eksplorativna analiza podataka (EDA)
+│ └── 01_eda.ipynb # Eksplorativna analiza podataka (EDA)
 ├── src/
 │ ├── data_cleaning.py # Pipeline za čišćenje podataka
 │ ├── feature_engineering.py # Kreiranje novih karakteristika
@@ -74,10 +74,10 @@ Koristi se skup podataka sa oglasima polovnih automobila (`data/cars.csv`), koji
    # 2. Kreiranje novih karakteristika
    python src/feature_engineering.py
 
-   # 3. Treniranje početnog modela (Linear Regression)
+   # 3. Treniranje finalnog modela (Random Forest Regressor)
    python src/model_training.py
 
-   # 4. Evaluacija početnog modela i analiza grešaka
+   # 4. Evaluacija finalnog modela
    python src/model_evaluation.py
 
    # 5. Uporedna evaluacija svih regresionih modela
