@@ -82,3 +82,40 @@ print("\n" + "=" * 60)
 print("FINAL MODEL COMPARISON (sorted by lowest MAE):")
 print("=" * 60)
 print(results_df.to_string(index=False))
+
+# 1. Ponovo uzimamo pobjednički model (Random Forest)
+best_model = Pipeline(
+    steps=[
+        ("preprocessor", build_preprocessor()),
+        ("regressor", RandomForestRegressor(n_estimators=50, random_state=42, n_jobs=-1)),
+    ]
+)
+best_model.fit(X_train, y_train)
+
+# 2. Prikaz 10 primjera stvarnih vs predviđenih cijena na test skupu
+y_pred_best = best_model.predict(X_test)
+preview = X_test[["make", "model", "year", "mileage_km", "fuel_type"]].copy()
+preview["actual_usd"] = y_test.values
+preview["predicted_usd"] = y_pred_best.round(2)
+print("\nRandom Forest - 10 primjera sa test skupa:")
+print(preview.sample(10, random_state=42))
+
+# 3. Provjera konkretnog automobila iz zadatka (VW Golf 2014)
+golf_2014 = pd.DataFrame([{
+    "make": "volkswagen", "model": "golf", "year": 2014,
+    "condition": "with mileage", "mileage_km": 180000,
+    "fuel_type": "diesel", "volume_cm3": 1600, "color": "black",
+    "transmission": "mechanics", "drive_unit": "front-wheel drive",
+    "segment": "c", "car_age": 5, "km_per_year": 30000.0,
+    "vehicle_category": "city_compact", "mileage_ratio_to_segment": 1.2,
+    "make_model": "volkswagen_golf", "is_electric": 0, "is_awd": 0
+}])
+print(f"\nProcjena za VW Golf (2014): {best_model.predict(golf_2014)[0]:.2f} USD")
+
+# 4. Prikaz stvarnih oglasa za VW Golf (2014) iz dataseta radi poređenja
+similar_cars = df[
+    (df["make"] == "volkswagen") & (df["model"] == "golf") & (df["year"] == 2014)
+][["make", "model", "year", "fuel_type", "mileage_km", "volume_cm3", "priceUSD"]]
+
+print("\nStvarni oglasi za VW Golf (2014) u datasetu:")
+print(similar_cars.to_string(index=False))

@@ -108,3 +108,16 @@ Za finalni model izabran je **`Random Forest Regressor`**, iz sljedećih razloga
 2. **Najbolja kontrola velikih promašaja (RMSE = 2.785,59 USD):** Za razliku od linearne regresije koja pravi velike greške na luksuznim i rijetkim vozilima (i povremeno predviđa negativne cijene za jeftina vozila), Random Forest uspješno hvata nelinearne odnose između starosti, kilometraže, marke/modela i segmenta vozila.
 3. **Najviši koeficijent determinacije (R² = 0.8844):** Model objašnjava **88,44% varijacije** u cijenama polovnih automobila na neviđenim test podacima, čime nadmašuje pojedinačno stablo odlučivanja (`0.8281`) i metode gradijentnog pojačavanja (`0.8739` i `0.8661`).
 4. **Dobar balans preciznosti i brzine izvršavanja:** Sa vremenom treninga od **87,1 s** (uz paralelno izvršavanje `n_jobs=-1`), znatno je brži od klasičnog `Gradient Boosting`-a (`341,8 s`), dok je `Hist Gradient Boosting` (`29,9 s`, `R² = 0.8739`) odlična brza alternativa za okruženja sa ograničenim resursima.
+
+---
+
+## 7. Analiza konkretne predikcije i tumačenje odstupanja
+
+Kako bismo provjerili ponašanje finalnog **Random Forest** modela u praksi, testirali smo ga na konkretnom primjeru iz zadatka:
+- **Vozilo:** Volkswagen Golf, 2014. godište, 1.6 dizel (`1.600 cm³`), manuelni mjenjač, prednji pogon, crna boja, `180.000 km`, stanje `with mileage`.
+- **Predviđena cijena modela:** **12.724,22 USD** (u poređenju sa ilustrativnom referentnom cijenom od `9.990 USD` iz opisa zadatka).
+
+### Zašto dolazi do ove razlike u odnosu na `9.990 USD`?
+1. **Poređenje sa stvarnim oglasima iste marke i modela u datasetu:** Direktnim uvidom u zapise za **Volkswagen Golf (2014. godište)** unutar samog skupa podataka `cars.csv`, potvrđeno je da se stvarne oglasne cijene ovih vozila kreću u rasponu od **10.100 USD do 14.260 USD** (pri čemu slični `1.6 diesel` modeli sa `160.000 – 190.000 km` koštaju između **10.777 USD i 14.260 USD**). To pokazuje da model nije napravio nasumičnu grešku, već je dao **realističnu procjenu (12.724,22 USD) u skladu sa stvarnom raspodjelom cijena podataka na kojima je treniran**.
+2. **Nedostajući tržišni faktori u tabeli:** Cijena konkretnog automobila na oglasima u praksi zavisi i od informacija koje nisu obuhvaćene ulaznim kolonama (paket dodatne opreme, nivo očuvanosti enterijera i limarije, servisna istorija, broj prethodnih vlasnika ili hitnost prodaje).
+3. **Zaključak:** Ovakva provjera potvrđuje da model pouzdano uči odnose iz dostupnih podataka (`R² = 0.8844`, `MAE = 1.068,17 USD`), dok razlike u odnosu na pojedinačne referentne cijene proizilaze iz specifičnosti samog skupa podataka i karakteristika vozila koje nisu zabilježene u tabeli.
